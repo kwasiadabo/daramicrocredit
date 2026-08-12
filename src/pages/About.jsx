@@ -8,26 +8,23 @@ import CtaBanner from "../components/ui/CtaBanner.jsx";
 const missionVisionPromise = [
   {
     label: "Mission",
-    title: "Fast, fair capital",
-    body: "To give Accra’s entrepreneurs and workers fast, transparent and fair access to the capital they need to move forward — without hidden costs or unnecessary delay.",
+    title: "Enhancing wealth, empowering generations",
+    body: "Enhancing the wealth of our customers and the lives of the next generation.",
   },
   {
     label: "Vision",
-    title: "A trusted partner",
-    body: "To be the most trusted micro-lending partner for small businesses and everyday workers across Greater Accra.",
-  },
-  {
-    label: "Promise",
-    title: "A real person, always",
-    body: "Clear terms, respectful service, and a real person on the other end of the phone — every single time.",
+    title: "A premium financial partner for Ghana",
+    body: "Being one of the best premium financial service providers in the country that meets the financial needs of individuals and businesses, and contributes to the economic and social development of Ghana.",
   },
 ];
 
 const coreValues = [
-  { no: "01", title: "Transparency", description: "No fine print surprises. If it affects your loan, we tell you upfront." },
-  { no: "02", title: "Speed", description: "We know a delayed decision can mean a missed opportunity — so we move quickly." },
-  { no: "03", title: "Integrity", description: "Fair terms and honest advice, even when it’s not the answer you hoped for." },
-  { no: "04", title: "Community", description: "We’re part of the neighbourhoods we serve — and we grow only when they do." },
+  { no: "01", title: "Professional Excellence and Stewardship", description: "Holding ourselves to the highest professional standards in how we manage and grow our clients' resources." },
+  { no: "02", title: "Customer Satisfaction", description: "Every decision starts with what serves our customers best." },
+  { no: "03", title: "Integrity", description: "Fair terms and honest advice, even when it's not the answer you hoped for." },
+  { no: "04", title: "Employee Focus", description: "Investing in our people so they can, in turn, invest in our clients." },
+  { no: "05", title: "Teamwork", description: "We achieve more for our clients by working as one team." },
+  { no: "06", title: "Collaborative Relationship", description: "Building lasting partnerships with our customers, communities and each other." },
 ];
 
 const team = [
@@ -113,12 +110,17 @@ export default function About() {
         </div>
       </section>
 
-      {/* MISSION / VISION / PROMISE */}
+      {/* MISSION / VISION */}
       <section className="section-sunk">
         <div className="container">
-          <div className="grid grid-cols-1 gap-sp-7 border-t border-border pt-sp-7 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-sp-7 border-t border-border pt-sp-7 md:grid-cols-2">
             {missionVisionPromise.map((v) => (
-              <Reveal as="div" key={v.label} className="md:pr-sp-5">
+              <Reveal
+                as="div"
+                key={v.label}
+                id={v.label.toLowerCase()}
+                className="scroll-mt-[110px] md:pr-sp-5"
+              >
                 <p className="label">{v.label}</p>
                 <h3 className="mb-sp-3">{v.title}</h3>
                 <p>{v.body}</p>
@@ -129,7 +131,7 @@ export default function About() {
       </section>
 
       {/* CORE VALUES */}
-      <section>
+      <section id="core-values" className="scroll-mt-[110px]">
         <div className="container">
           <SectionHead eyebrow="What Guides Us" title="Our core values" />
           <Reveal as="div" className="border-t border-border">
