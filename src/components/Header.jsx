@@ -40,10 +40,10 @@ export default function Header() {
           <Link to="/" className="flex items-center gap-3 text-navy" aria-label="Dara Micro Credit home" onClick={() => setOpen(false)}>
             <img src="/images/logo-icon.png" alt="" className="h-[34px] w-[34px] object-contain" width="34" height="34" />
             <span className="font-body leading-tight">
-              <span className="block whitespace-nowrap text-[1.05rem] font-bold tracking-[-0.01em] text-navy nav:text-[1.15rem]">
+              <span className="block whitespace-nowrap text-[1.05rem] font-bold tracking-[-0.01em] text-[#2a4a82] nav:text-[1.15rem]">
                 Dara Micro Credit
               </span>
-              <span className="hidden whitespace-nowrap text-[0.66rem] font-semibold tracking-[0.14em] text-bronze-deep uppercase min-[480px]:block">
+              <span className="mt-1.5 hidden whitespace-nowrap text-[0.66rem] font-semibold tracking-[0.14em] text-bronze-deep uppercase min-[480px]:block">
                 Your Wealth, Our Wealth
               </span>
             </span>

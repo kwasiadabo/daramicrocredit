@@ -14,7 +14,7 @@ export default function Footer() {
               <img src="/images/logo-icon.png" alt="" width="34" height="34" />
               <span>
                 <span className="block font-body text-[1.1rem] font-bold text-on-dark">Dara Micro Credit</span>
-                <span className="block text-[0.64rem] font-semibold tracking-[0.14em] text-bronze uppercase">
+                <span className="mt-1.5 block text-[0.64rem] font-semibold tracking-[0.14em] text-bronze uppercase">
                   Your Wealth, Our Wealth
                 </span>
               </span>
