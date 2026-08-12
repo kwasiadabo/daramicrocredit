@@ -73,7 +73,7 @@ export default function Gallery() {
 
       <section className="section-tight">
         <div className="container">
-          <Reveal as="div" className="gallery-grid">
+          <Reveal as="div" className="grid grid-cols-2 gap-x-sp-5 gap-y-sp-6 sm:grid-cols-3">
             {photos.map((p) => (
               <GalleryItem key={p.src} {...p} />
             ))}

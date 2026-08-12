@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import PageMeta from "../components/PageMeta.jsx";
 import Reveal from "../components/Reveal.jsx";
 import SectionHead from "../components/ui/SectionHead.jsx";
@@ -6,7 +7,6 @@ import IndexRow from "../components/ui/IndexRow.jsx";
 import ProcessRow from "../components/ui/ProcessRow.jsx";
 import GalleryItem from "../components/ui/GalleryItem.jsx";
 import CtaBanner from "../components/ui/CtaBanner.jsx";
-import { ArrowRightIcon } from "../components/icons.jsx";
 
 const valueProps = [
   {
@@ -73,38 +73,39 @@ export default function Home() {
         description="Dara Micro Credit is a locally owned lending house in Achimota, Accra, financing traders, business owners and salaried workers with clear terms and fast decisions."
       />
 
-      {/* HERO */}
-      <section className="hero">
-        <div className="container hero-grid">
-          <Reveal as="div" className="hero-copy">
+      {/* HERO — the photograph reads as a real editorial banner, not a small side portrait */}
+      <section className="pt-sp-9 pb-sp-8">
+        <div className="container grid items-center gap-sp-8 lg:grid-cols-[1fr_1.1fr] lg:gap-sp-9">
+          <Reveal as="div">
             <p className="label">Micro Credit — Achimota, Accra</p>
-            <h1>Straightforward capital for Accra&rsquo;s entrepreneurs.</h1>
-            <p className="lede">
+            <h1 className="mb-sp-5">Straightforward capital for Accra&rsquo;s entrepreneurs.</h1>
+            <p className="lede max-w-[42ch]">
               Dara Micro Credit is a locally owned lending house in Achimota. We fund traders, business owners and
               salaried workers with the same discipline we&rsquo;d want applied to our own money &mdash; clear terms,
               fast decisions, no hidden cost. Your wealth, our wealth.
             </p>
-            <div className="hero-cta">
+            <div className="mt-sp-7 flex flex-wrap items-center gap-sp-6">
               <Link className="btn btn-primary" to="/contact#apply-form">
                 Apply for a Loan
               </Link>
               <a className="link-arrow" href="tel:+233302446357">
                 Call 0302 446 357
-                <ArrowRightIcon />
+                <ArrowRight />
               </a>
             </div>
           </Reveal>
 
-          <Reveal as="div" className="hero-visual">
-            <div className="frame">
+          <Reveal as="div" delay={120}>
+            <div className="frame aspect-[4/5] rounded-md">
               <img
                 src="/images/photo-client-portrait.jpg"
                 alt="A Dara Micro Credit client at her business in Accra"
                 width="562"
                 height="600"
+                className="h-full w-full object-cover saturate-[0.92] contrast-[1.03]"
               />
             </div>
-            <div className="caption">
+            <div className="mt-sp-4 flex justify-between gap-sp-3 text-[0.78rem] font-semibold tracking-[0.06em] text-muted uppercase">
               <span>A Dara Micro Credit client</span>
               <span>Achimota, Accra</span>
             </div>
@@ -116,7 +117,7 @@ export default function Home() {
       <section className="section-tight">
         <div className="container">
           <SectionHead eyebrow="Why Dara" title="Built around the way Accra does business" />
-          <Reveal as="div" className="index-list">
+          <Reveal as="div" className="border-t border-border">
             {valueProps.map((v) => (
               <IndexRow key={v.no} {...v} />
             ))}
@@ -126,20 +127,21 @@ export default function Home() {
 
       {/* ABOUT TEASER */}
       <section className="section-sunk">
-        <div className="container split">
-          <Reveal as="div" className="split-media">
-            <div className="frame">
+        <div className="container grid items-center gap-sp-8 lg:grid-cols-2 lg:gap-sp-9">
+          <Reveal as="div">
+            <div className="frame aspect-[5/4] rounded-md">
               <img
                 src="/images/office-team-meeting.jpg"
                 alt="Dara Micro Credit staff at work in the Achimota office"
                 width="1600"
                 height="1066"
                 loading="lazy"
+                className="h-full w-full object-cover saturate-[0.92]"
               />
             </div>
-            <p className="caption">Our Achimota office</p>
+            <p className="mt-sp-4 text-[0.78rem] font-semibold tracking-[0.06em] text-muted uppercase">Our Achimota office</p>
           </Reveal>
-          <Reveal as="div" className="split-copy">
+          <Reveal as="div">
             <p className="label">Who we are</p>
             <h2>
               You got the business.
@@ -154,23 +156,21 @@ export default function Home() {
               We keep things simple: real people review your application, terms are explained in plain language,
               and once you&rsquo;re approved, your funds move fast.
             </p>
-            <ul className="check-list">
-              <li>
-                <span className="mark">&mdash;</span>
-                <span>Straightforward, transparent terms &mdash; every time</span>
-              </li>
-              <li>
-                <span className="mark">&mdash;</span>
-                <span>Local decision-making, right here in Achimota</span>
-              </li>
-              <li>
-                <span className="mark">&mdash;</span>
-                <span>Support that continues after your loan is disbursed</span>
-              </li>
+            <ul className="my-sp-6 grid gap-sp-4">
+              {[
+                "Straightforward, transparent terms — every time",
+                "Local decision-making, right here in Achimota",
+                "Support that continues after your loan is disbursed",
+              ].map((item) => (
+                <li key={item} className="flex gap-sp-4 border-t border-border pt-sp-4 text-ink-soft">
+                  <span className="shrink-0 font-display text-bronze italic">&mdash;</span>
+                  <span>{item}</span>
+                </li>
+              ))}
             </ul>
             <Link className="link-arrow" to="/about">
               Learn more about us
-              <ArrowRightIcon />
+              <ArrowRight />
             </Link>
           </Reveal>
         </div>
@@ -184,7 +184,7 @@ export default function Home() {
             title="Funding built for real businesses"
             lede="From restocking a shop to bridging a salary gap, our loan products are shaped around how Accra actually earns and spends."
           />
-          <Reveal as="div" className="index-list">
+          <Reveal as="div" className="border-t border-border">
             {loanProducts.map((p) => (
               <IndexRow key={p.no} {...p} />
             ))}
@@ -196,7 +196,7 @@ export default function Home() {
       <section className="section-sunk">
         <div className="container">
           <SectionHead eyebrow="Simple Process" title="Get your loan approved swiftly, with no hassle" />
-          <Reveal as="div" className="process-list">
+          <Reveal as="div" className="border-t border-border">
             {processSteps.map((s) => (
               <ProcessRow key={s.no} {...s} />
             ))}
@@ -208,7 +208,7 @@ export default function Home() {
       <section>
         <div className="container">
           <SectionHead eyebrow="Inside Dara Micro Credit" title="A team you can walk in and meet" />
-          <Reveal as="div" className="gallery-grid">
+          <Reveal as="div" className="grid grid-cols-2 gap-x-sp-5 gap-y-sp-6 sm:grid-cols-3">
             <GalleryItem
               src="/images/office-team-meeting.jpg"
               alt="Team meeting at the Dara Micro Credit office"
@@ -225,10 +225,10 @@ export default function Home() {
               caption="Reviewing an application"
             />
           </Reveal>
-          <Reveal as="div" style={{ marginTop: "var(--sp-7)" }}>
+          <Reveal as="div" className="mt-sp-7">
             <Link className="link-arrow" to="/gallery">
               View full gallery
-              <ArrowRightIcon />
+              <ArrowRight />
             </Link>
           </Reveal>
         </div>
@@ -237,14 +237,17 @@ export default function Home() {
       {/* TRUST STRIP */}
       <section className="section-tight">
         <div className="container">
-          <Reveal as="div" className="trust-strip">
-            <p className="note">
+          <Reveal
+            as="div"
+            className="flex flex-wrap items-center justify-between gap-sp-6 border-t border-b border-border py-sp-6 sm:gap-sp-8"
+          >
+            <p className="m-0 max-w-[46ch] font-display text-[1.15rem] text-navy italic">
               &ldquo;Every application is reviewed by a real person on our Achimota team &mdash; not a black-box
               algorithm.&rdquo;
             </p>
             <Link className="link-arrow" to="/about#team">
               Meet the team
-              <ArrowRightIcon />
+              <ArrowRight />
             </Link>
           </Reveal>
         </div>

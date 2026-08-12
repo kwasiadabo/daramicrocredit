@@ -126,7 +126,7 @@ export default function Services() {
       <section className="section-sunk">
         <div className="container">
           <SectionHead eyebrow="Common Questions" title="Frequently asked questions" />
-          <Reveal as="div" className="faq-list">
+          <Reveal as="div" className="container-narrow border-t border-border">
             {faqs.map((f) => (
               <FaqItem key={f.q} question={f.q}>
                 {f.a}

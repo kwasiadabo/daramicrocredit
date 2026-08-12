@@ -247,8 +247,9 @@
   line-height: 1.55;
 }
 
+/* Radius is applied per-instance via rounded-md/rounded-sm so it never
+   fights a Tailwind radius utility for cascade priority. */
 @utility frame {
-  border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--color-border);
 }
@@ -324,6 +325,14 @@
   &:hover svg {
     transform: translateX(4px);
   }
+}
+.section-dark .link-arrow {
+  color: var(--color-on-dark);
+  border-color: var(--color-on-dark-line);
+}
+.section-dark .link-arrow:hover {
+  color: var(--color-bronze);
+  border-color: var(--color-bronze);
 }
 
 @utility form-field {
